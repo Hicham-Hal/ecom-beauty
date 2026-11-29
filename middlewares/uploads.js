@@ -3,9 +3,15 @@ import path from 'path'
 import fs from 'fs'
 import { fileURLToPath } from 'url'
 
+
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const uploadDir = path.join(__dirname, '..', 'uploads', 'tmp')   // temporary, files go to Cloudinary
 fs.mkdirSync(uploadDir, { recursive: true })
+
+const tmpDir = path.join(os.tmpDir(), 'uploads/tmp')
+fs.mkdirSync(tmpDir, {recursive: true})
+
 
 const storage = multer.diskStorage({
     destination: (req, file, cb) => cb(null, uploadDir),
