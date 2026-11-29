@@ -53,3 +53,12 @@ app.use((err, req, res, next) => {
 })
 
 export default app
+
+
+//just for vercel
+if (!process.env.VERCEL) {
+  const port = process.env.PORT || 4000;
+  app.listen(port, () => {
+    console.log(`Server running on http://localhost:${port}`);
+  });
+}
