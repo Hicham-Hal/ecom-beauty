@@ -11,7 +11,7 @@ const loginLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
     max: 1000,
     limit: 20,
-    skipSuccessfulRequest: true,
+    skipSuccessfulRequests: true,
     standardHeaders: true,
     legacyHeaders: false,
     message: { message: 'Too many attempts, try again later' }
