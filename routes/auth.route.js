@@ -8,7 +8,8 @@ const route = e.Router()
 
 
 const loginLimiter = rateLimit({
-    window: 15 * 60 * 1000,
+    windowMs: 15 * 60 * 1000,
+    max: 1000,
     limit: 20,
     skipSuccessfulRequest: true,
     standardHeaders: true,
