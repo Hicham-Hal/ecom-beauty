@@ -20,7 +20,12 @@ const app = e()
 // behind a reverse proxy (Render, Railway, Nginx...) set TRUST_PROXY=1 so rate limits see the real client IP
 if (process.env.TRUST_PROXY) app.set('trust proxy', Number(process.env.TRUST_PROXY) || 1)
 
-app.use(cors({ origin: process.env.FRONTEND_URL ? process.env.FRONTEND_URL.split(',').map((u) => u.trim()) : true }))
+app.use(cors({ 
+  cors:({
+    origin: true,
+    credentials: true
+  })
+}))
 
 // The Chargily webhook needs the RAW body to verify its signature: it MUST be mounted BEFORE express.json()
 app.use('/api/payment', paymentRoute)
