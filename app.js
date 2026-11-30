@@ -23,7 +23,7 @@ if (process.env.TRUST_PROXY) {
 
 app.use(
   cors({
-    origin: true,
+    origin: "https://poetic-salmiakki-ee0eb7.netlify.app",
     credentials: true,
   })
 );
