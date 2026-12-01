@@ -23,7 +23,11 @@ if (process.env.TRUST_PROXY) {
 
 app.use(
   cors({
-    origin: "https://poetic-salmiakki-ee0eb7.netlify.app",
+    origin: [
+      "https://poetic-salmiakki-ee0eb7.netlify.app",
+      "https://www.joyaubrillant.com",
+      "https://joyaubrillant.com"
+    ],
     credentials: true,
   })
 );
